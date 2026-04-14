@@ -1,0 +1,20 @@
+[
+    {
+        "amount": 250.0,
+        "category": "Food ",
+        "note": "Lunch",
+        "date": "2026-04-14 23:35:52.569501"
+    },
+    {
+        "amount": 400.0,
+        "category": "Food ",
+        "note": "Dinner",
+        "date": "2026-04-14 23:36:18.690369"
+    },
+    {
+        "amount": 150.0,
+        "category": "Food ",
+        "note": "Breakfast ",
+        "date": "2026-04-14 23:36:29.318898"
+    }
+]

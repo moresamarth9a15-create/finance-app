@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Manager</title>
+</head>
+<body>
+
+<h2>💰 Personal Finance Manager</h2>
+
+<!-- Add Expense -->
+<form method="POST">
+    <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+    <input type="text" name="category" placeholder="Category" required>
+    <input type="text" name="note" placeholder="Note">
+    <button type="submit">Add</button>
+</form>
+
+<h3>Total: ₹{{ total }}</h3>
+
+<!-- Expense Table -->
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Note</th>
+</tr>
+
+{% for exp in data %}
+<tr>
+    <td>{{ exp.date }}</td>
+    <td>{{ exp.category }}</td>
+    <td>{{ exp.amount }}</td>
+    <td>{{ exp.note }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<!-- Analyze Section -->
+<h3>📊 Spending Analysis</h3>
+
+{% if analysis %}
+    {% for cat, amt in analysis.items() %}
+        <p>{{ cat }} : ₹{{ amt }}</p>
+    {% endfor %}
+
+    <p><b>⚠️ Reduce spending on: {{ max_cat }}</b></p>
+{% endif %}
+
+<form method="POST" action="/analyze">
+    <button type="submit">Analyze</button>
+</form>
+
+<br>
+
+<!-- Interest Section -->
+<h3>💹 Compound Interest</h3>
+
+<form method="POST" action="/interest">
+    <input type="number" name="amount" placeholder="Enter Amount" required>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if interest %}
+<p>Future Value: ₹{{ interest }}</p>
+{% endif %}
+
+<br>
+
+<!-- Clear Data -->
+<a href="/delete"><button>🧹 Clear Data</button></a>
+
+</body>
+</html>
